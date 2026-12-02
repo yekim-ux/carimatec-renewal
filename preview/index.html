@@ -45,6 +45,7 @@
   .pages .state { font-size: 14px; color: var(--muted); white-space: nowrap; }
   .pages .state.done { color: var(--accent); font-weight: 500; }
   .pages .name { min-width: 0; }
+  .pages a.name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .note { font-size: 14px; color: var(--muted); margin: 0; }
 </style>
 
@@ -59,7 +60,7 @@
   <section>
     <h2>검토할 페이지</h2>
     <ul class="pages">
-      <li><span class="name">메인</span><span class="state">준비 중</span></li>
+      <li><a class="name" href="main.html">메인 시안 v2 보기 →</a><span class="state done">검토 가능</span></li>
       <li><span class="name">제품 전체 · 비교 · 기술 · 소프트웨어</span><span class="state">준비 중</span></li>
       <li><span class="name">소재 · 소재 호환 규칙</span><span class="state">준비 중</span></li>
       <li><span class="name">응용 분야</span><span class="state">준비 중</span></li>
