@@ -23,4 +23,9 @@ https://claude.ai/artifact/W476LbCaVbj9CcGzdpVVYM
 ## 수정 이력
 
 이 폴더는 Git으로 수정 이력을 남기고, GitHub 비공개 저장소(https://github.com/yekim-ux/carimatec-renewal)에 계속 올립니다(2026-12-03부터). 라이브 사이트(아임웹)에는 검토·승인 뒤에만 적용합니다.
+
+**진행 방식 (2026-12-03 결정)**
+- 디자인 제작은 젠스파크에서 합니다.
+- 페이지별로 담당자가 "작업 완료"라고 하면, 그 페이지의 완성본(젠스파크 원본 `genspark/`, 아임웹 붙여넣기용 `imweb/`, 검토용 `preview/`)을 GitHub에 올립니다.
+- 링크 주소 확정: ZENESIS → `/bioprinting` (2026-12-03 확인).
 "지난번 버전으로 되돌려줘", "어제와 뭐가 달라졌어?"처럼 요청하면 이 기록을 보고 처리합니다.
