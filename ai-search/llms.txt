@@ -1,0 +1,30 @@
+# ㈜캐리마텍 (CARIMATEC)
+
+> 캐리마텍은 서울에 있는 3D프린터 기업으로, DLP·LCD 방식 3D프린터와 전용 소재, 후경화기, 슬라이싱 소프트웨어를 제공합니다. 치과·안경·신발·로봇·모빌리티 분야의 맞춤형 다품종 양산을 지원합니다.
+
+## 산업용 3D프린터
+
+- [X1](https://carimatec.co.kr/X1): DLP 하향식. 출력 영역 330×300×500mm, Dual 4K, 픽셀 80μm, 레이어 30–150μm (C-CAT 옵션 10–250μm)
+- [DM400](https://carimatec.co.kr/DM400): 대면적 DLP 하향식. 420×380×400mm (치과 전용 높이 200mm), Dual 4K, 픽셀 100μm, 레이어 30–150μm
+- [DM4K](https://carimatec.co.kr/DM4K): 중형 DLP. 250×140×350mm, 4K, 픽셀 65μm, 레이어 30–150μm. 정밀 부품부터 세라믹까지
+- DM4K Ultra: 산업용 DLP. 384×216×400mm, 4K, 픽셀 100μm, 레이어 100–200μm. 탄성 소재 대형 출력
+
+## 데스크탑·바이오 3D프린터
+
+- [IML-16K](https://carimatec.co.kr/IML): 16K LCD. 212×119×200mm, 픽셀 14×19μm, 레이어 25–200μm
+- IML-16K Ultra: 16K LCD. 302×162×400mm, 픽셀 20×26μm, 레이어 25–200μm
+- [IMD-C](https://carimatec.co.kr/IMD-C): 연구용 데스크탑 DLP. 출력 영역 최대 124×70×140mm (구성 선택), Full HD, 레이어 25–150μm
+- [ZENESIS](https://carimatec.co.kr/bioprinting): DLP 바이오프린터. 75×25×100mm, 픽셀 50μm, 레이어 25–150μm. 슬라이드 글라스에 직접 출력
+
+## 후경화기·소프트웨어·소재
+
+- UV 후경화기: CL300Pro, CL300H, CL800, CL1800
+- CARIMA Slicer V2: 캐리마텍 DLP 3D프린터 전용 슬라이싱 소프트웨어
+- [소재](https://carimatec.co.kr/resin-materials): 범용, 엔지니어링, 탄성, 기능성 레진 (자사 개발 및 협력사 포함 120여 종)
+
+## 문의
+
+- [문의하기](https://carimatec.co.kr/Contact_Us)
+- 전화: 02-3663-8877
+- 이메일: sales@carima.co.kr
+- 주소: 서울특별시 강서구 양천로 551-17 (가양동, 한화비즈메트로 1차)
