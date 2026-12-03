@@ -178,6 +178,16 @@
 .cmm-cases-track{display:flex;gap:var(--gap);width:max-content;animation:cmm-flow 60s linear infinite}
 .cmm-cases:hover .cmm-cases-track,.cmm-cases:focus-within .cmm-cases-track{animation-play-state:paused}
 @keyframes cmm-flow{from{transform:translateX(0)}to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+/* 5. 로고 줄 */
+.cmm-logos{margin-top:8px}
+.cmm-logos .cmm-cases-track{gap:16px;animation-duration:45s}
+.cmm-logos.is-rev .cmm-cases-track{animation-direction:reverse}
+.cmm-logo{flex:0 0 200px;height:96px;border:1px solid var(--gray);border-radius:var(--r-in);background:#fff;display:flex;align-items:center;justify-content:center;padding:18px 28px;box-sizing:border-box}
+.cmm-logo .cmm-ph{position:relative;width:100%;height:100%;margin:0;border-radius:8px}
+.cmm-logo .cmm-ph img{object-fit:contain;filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s}
+.cmm-logo:hover .cmm-ph img{filter:none;opacity:1}
+.cmm-logo .cmm-ph::after{content:"로고";font-size:11px}
+@media (max-width:768px){.cmm-logo{flex-basis:150px;height:76px;padding:14px 20px}}
 .cmm-case{flex:0 0 320px;background:var(--surface);border:1px solid var(--gray);border-radius:var(--r-card);padding:12px 12px 24px;transition:border-color .25s}
 .cmm-case:hover{border-color:var(--purple)}
 .cmm-case .cmm-ph{aspect-ratio:4/3;border-radius:var(--r-in);border:1px solid var(--gray);background-color:#fff}
@@ -514,57 +524,42 @@
   </section>
 
   <!-- =================================================================
-       5. 도입 사례
-       가로로 천천히 흐르는 카드 줄 (마우스를 올리면 멈춤).
-       - 카드: 사진 + [기관명] 제목 + 사용 장비 · 분야 · 도입 연도
-       - 카드 내용은 [확인 필요] 자리표시. 실제 사례로 바꿔 주세요.
-       - 흐름이 끊기지 않도록 JS가 카드 묶음을 한 번 복제합니다(HTML에는 한 벌만).
-       - 사진: img/case-1.jpg ~ img/case-6.jpg (4:3)
+       5. 함께하는 기관 (로고만)
+       회사·기관 로고만 두 줄로 천천히 흐름 (윗줄 ←, 아랫줄 →, 마우스를 올리면 멈춤).
+       - 로고: img/logo-01.png ~ img/logo-16.png, 배경 없는 PNG, 가로형 권장
+       - 평소에는 회색, 마우스를 올리면 원래 색
+       - 흐름이 끊기지 않도록 JS가 로고 묶음을 한 번 복제합니다(HTML에는 한 벌만).
        ================================================================= -->
   <section class="cmm-sec no-top" aria-labelledby="cmm-cases-title">
     <div class="cmm-wrap">
       <div class="cmm-head cmm-rv">
-        <span class="cmm-label">Case studies</span>
-        <h2 class="cmm-h2" id="cmm-cases-title">캐리마텍 장비가 쓰이는 곳</h2>
-        <p class="cmm-p">제조 기업, 대학 · 연구소, 치과 기공소, 바이오 연구실의 도입 사례입니다.</p>
+        <span class="cmm-label">Trusted by</span>
+        <h2 class="cmm-h2" id="cmm-cases-title">5,000곳 이상의 기관이 캐리마텍 장비를 씁니다</h2>
       </div>
     </div>
-    <div class="cmm-cases cmm-rv">
+    <div class="cmm-cases cmm-logos cmm-rv">
       <ul class="cmm-cases-track" data-marquee>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-1.jpg"><img src="img/case-1.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 자동차 시트 부품 연속 적층 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>X1</dd><dt>분야</dt><dd class="ko">제조 · 자동차</dd><dt>도입 연도</dt><dd>2026</dd></dl>
-        </li>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-2.jpg"><img src="img/case-2.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 투명교정 몰드 자동화 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>DM400</dd><dt>분야</dt><dd class="ko">치과 기공소</dd><dt>도입 연도</dt><dd>2025</dd></dl>
-        </li>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-3.jpg"><img src="img/case-3.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 오가노이드 · 인공조직 공동연구 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>ZENESIS</dd><dt>분야</dt><dd class="ko">바이오 연구</dd><dt>도입 연도</dt><dd class="ko">[확인 필요]</dd></dl>
-        </li>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-4.jpg"><img src="img/case-4.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 세라믹 소재 연구 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>IMD-C</dd><dt>분야</dt><dd class="ko">대학 · 연구소</dd><dt>도입 연도</dt><dd class="ko">[확인 필요]</dd></dl>
-        </li>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-5.jpg"><img src="img/case-5.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 정밀 지그 · 소형 부품 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>IML-16K</dd><dt>분야</dt><dd class="ko">제조 · 설비</dd><dt>도입 연도</dt><dd class="ko">[확인 필요]</dd></dl>
-        </li>
-        <li class="cmm-case">
-          <figure class="cmm-ph" data-path="img/case-6.jpg"><img src="img/case-6.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure>
-          <h3>[기관명] 공공기관 혁신제품 도입 <span class="cmm-chk">[확인 필요]</span></h3>
-          <dl><dt>사용 장비</dt><dd>DM400</dd><dt>분야</dt><dd class="ko">공공 · 조달</dd><dt>도입 연도</dt><dd class="ko">[확인 필요]</dd></dl>
-        </li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-01.png"><img src="img/logo-01.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-02.png"><img src="img/logo-02.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-03.png"><img src="img/logo-03.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-04.png"><img src="img/logo-04.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-05.png"><img src="img/logo-05.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-06.png"><img src="img/logo-06.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-07.png"><img src="img/logo-07.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-08.png"><img src="img/logo-08.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
       </ul>
     </div>
-    <div class="cmm-wrap cmm-center">
-      <a class="cmm-btn cmm-btn-ghost" href="/cases">도입 사례 더보기 →</a>
+    <div class="cmm-cases cmm-logos is-rev cmm-rv">
+      <ul class="cmm-cases-track" data-marquee>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-09.png"><img src="img/logo-09.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-10.png"><img src="img/logo-10.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-11.png"><img src="img/logo-11.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-12.png"><img src="img/logo-12.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-13.png"><img src="img/logo-13.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-14.png"><img src="img/logo-14.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-15.png"><img src="img/logo-15.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+        <li class="cmm-logo"><figure class="cmm-ph" data-path="img/logo-16.png"><img src="img/logo-16.png" alt="[기관명]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></figure></li>
+      </ul>
     </div>
   </section>
 
@@ -664,11 +659,12 @@
     check();
   }
 
-  /* ---- 5. 도입 사례: 끊김 없는 흐름을 위해 카드 묶음 1회 복제 ---- */
-  var track = root.querySelector('[data-marquee]');
-  if(track && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    Array.prototype.slice.call(track.children).forEach(function(li){
-      var c = li.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c);
+  /* ---- 5. 로고 줄: 끊김 없는 흐름을 위해 로고 묶음 1회 복제 (두 줄 모두) ---- */
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    root.querySelectorAll('[data-marquee]').forEach(function(track){
+      Array.prototype.slice.call(track.children).forEach(function(li){
+        var c = li.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c);
+      });
     });
   }
 
