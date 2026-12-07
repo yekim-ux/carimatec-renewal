@@ -59,7 +59,7 @@ leaflet_js = """
 rep('<script type="application/ld+json">', leaflet_js.strip() + '\n\n<script type="application/ld+json">')
 head = "<!-- ZENESIS 장비 상세 (/bioprinting) — 아임웹 코드 위젯용 본문. 젠스파크 제작(2026-12-04), 사양은 종합브로셔 KR 2026.10 10쪽.\n     적용 전 할 일: ① img/… 사진(장비·소모품 3장 + 응용 분야 webp 8장)을 아임웹 파일 관리에 올려 주소 교체(JSON-LD image 포함) ② ZN_LEAFLET 위젯 id 입력 -->\n"
 open(out_imweb, 'w', encoding='utf-8', newline='\n').write(head + s)
-prev = s.replace('src="img/', 'src="img/zn/').replace('"image": "img/', '"image": "img/zn/')
+prev = s.replace('src="img/', 'src="img/zn/').replace('"image": "img/', '"image": "img/zn/').replace('img/zn/scale/','img/scale/')
 prev = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>ZENESIS 상세 (검토용)</title><style>html,body{margin:0;background:#fff}</style></head><body>\n' + prev + '\n</body></html>\n')
 open(out_prev, 'w', encoding='utf-8', newline='\n').write(prev)

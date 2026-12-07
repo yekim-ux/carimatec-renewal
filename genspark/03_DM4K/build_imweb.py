@@ -21,7 +21,7 @@ head = ("<!-- DM4K 장비 상세 (/DM4K) — 아임웹 코드 위젯용 본문. 
         "     ② 아래 DM4K_LEAFLET_URL 또는 DM4K_LEAFLET_WIDGET 채우기 ③ 출력 사례 사진 3장(사용 허락 후) -->\n")
 open(out_imweb, 'w', encoding='utf-8', newline='\n').write(head + s)
 
-prev = s.replace('src="img/', 'src="img/dm4k/').replace('"image": "img/', '"image": "img/dm4k/')
+prev = re.sub(r'src="img/(?!scale/)', 'src="img/dm4k/', s).replace('"image": "img/', '"image": "img/dm4k/')
 prev = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>DM4K 상세 (검토용)</title><style>html,body{margin:0;background:#000}</style></head><body>\n' + prev + '\n</body></html>\n')
 open(out_prev, 'w', encoding='utf-8', newline='\n').write(prev)

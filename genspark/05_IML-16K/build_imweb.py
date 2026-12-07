@@ -94,10 +94,28 @@ for f, w, h, alt in feats:
     s = s.replace(old, f'<img class="ik-feat-img ik-rv" src="img/{f}" alt="{alt}" width="{w}" height="{h}" loading="lazy">', 1)
 assert '사진 준비 중' not in s
 
+# 6. real-size comparison (person 170cm, desk 72cm) from the brochure line art
+rep("</style>", """/* real size comparison */
+#iml16k .ik-scale{margin-top:48px;padding-top:36px;border-top:1px solid var(--ik-line)}
+#iml16k .ik-scale-t{font-family:var(--ik-en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--ik-or);text-transform:uppercase;margin-bottom:8px}
+#iml16k .ik-scale-d{font-size:14px;color:var(--ik-sub);margin-bottom:20px}
+#iml16k .ik-scale-img{width:100%;max-width:520px;height:auto}
+</style>""")
+SCALE = """      <div class="ik-scale ik-rv">
+        <p class="ik-scale-t">Size Comparison</p>
+        <p class="ik-scale-d">실제 크기 비교 · 사람 키 170cm, 책상 높이 72cm 기준</p>
+        <img class="ik-scale-img" src="img/scale/scale-iml-imdc-white.png" alt="사람(170cm)과 IML-16K 크기 비교" width="709" height="463" loading="lazy">
+      </div>
+"""
+BTN = '      <div class="ik-btns">\n        <a class="ik-btn ik-btn-or ik-en ik-leaflet"'
+rep(BTN, SCALE + BTN)
+
+
 head = ("<!-- IML-16K 장비 상세 (/IML, 같은 장비 /78) — 아임웹 코드 위젯용 본문. 젠스파크 제작(2026-12-04), 현재 /78 페이지의 틀·무드 + 종합브로셔 KR 2026.10 9쪽 수치.\n"
         "     적용 전 할 일: ① img/… 사진 10장을 아임웹 파일 관리에 올려 주소 교체(JSON-LD image 포함) ② IK_LEAFLET 위젯 id 입력 (사진 10장: 장비 누끼 + /78 원본 디자인 IML 16K_PC.svg) -->\n")
 open(out_imweb, 'w', encoding='utf-8', newline='\n').write(head + s)
 prev = s.replace('src="img/', 'src="img/iml-16k/').replace('"image": "img/', '"image": "img/iml-16k/')
+prev = prev.replace('img/iml-16k/scale/', 'img/scale/')
 prev = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>IML-16K 상세 (검토용)</title><style>html,body{margin:0;background:#000}</style></head><body>\n' + prev + '\n</body></html>\n')
 open(out_prev, 'w', encoding='utf-8', newline='\n').write(prev)

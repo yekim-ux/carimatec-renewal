@@ -43,6 +43,18 @@ rep("  function stickyTop(){ return parseFloat(getComputedStyle(root).getPropert
 # 3. category breadcrumb in hero
 rep('<h1 class="imdc-hero-title imdc-hero-fu">IMD-C</h1>',
     '<p class="imdc-hero-cat imdc-hero-fu"><a href="/3d-printers">PRODUCTS</a> · DESKTOP</p>\n      <h1 class="imdc-hero-title imdc-hero-fu">IMD-C</h1>')
+# 3-1. real-size comparison (종합브로셔 라인 그림, 사람 170cm · 책상 h72cm)
+rep("</style>",
+    "/* real-size comparison */\n#imd-c .imdc-scale{margin:72px auto 0;max-width:520px;text-align:center}\n#imd-c .imdc-scale .imdc-label{font-size:17px;margin-bottom:10px}\n#imd-c .imdc-scale-h{font-size:28px;font-weight:700;color:var(--imdc-ink);letter-spacing:-.02em}\n#imd-c .imdc-scale img{display:block;width:100%;height:auto;margin:28px auto 0}\n#imd-c .imdc-scale figcaption{font-size:15px;color:var(--imdc-sub);margin-top:14px}\n@media (max-width:768px){#imd-c .imdc-scale{margin-top:40px;max-width:none}#imd-c .imdc-scale-h{font-size:21px}#imd-c .imdc-scale img{margin-top:18px}#imd-c .imdc-scale figcaption{font-size:13px}}\n</style>")
+rep('      <div class="imdc-acc imdc-rv">',
+    '      <figure class="imdc-scale imdc-rv">\n'
+    '        <span class="imdc-label">REAL SIZE</span>\n'
+    '        <h3 class="imdc-scale-h">실제 크기 비교</h3>\n'
+    '        <img src="img/scale/scale-iml-imdc-dark.png" alt="사람(170cm)과 IMD-C 크기 비교" width="709" height="463" loading="lazy">\n'
+    '        <figcaption>사람 키 170cm, 책상 높이 72cm 기준</figcaption>\n'
+    '      </figure>\n'
+    '      <div class="imdc-acc imdc-rv">')
+
 # 4. leaflet links -> #leaflet
 s = re.sub(r'href="IMD-C_Leaflet\.pdf" download="IMD-C_Leaflet\.pdf"', 'href="#leaflet"', s)
 assert 'IMD-C_Leaflet.pdf' not in s
@@ -66,9 +78,9 @@ leaflet_js = """
 </script>
 """
 rep('<script type="application/ld+json">', leaflet_js.strip() + '\n\n<script type="application/ld+json">')
-head = "<!-- IMD-C 장비 상세 (/IMD-C) — 아임웹 코드 위젯용 본문. 젠스파크 제작(2026-12-04), 사양은 종합브로셔 KR 2026.10 9쪽.\n     적용 전 할 일: ① img/imd-c-front.png를 아임웹 파일 관리에 올려 주소 교체(JSON-LD image 포함) ② IMDC_LEAFLET 위젯 id 입력 -->\n"
+head = "<!-- IMD-C 장비 상세 (/IMD-C) — 아임웹 코드 위젯용 본문. 젠스파크 제작(2026-12-04), 사양은 종합브로셔 KR 2026.10 9쪽.\n     적용 전 할 일: ① img/imd-c-front.png · img/scale/scale-iml-imdc-dark.png를 아임웹 파일 관리에 올려 주소 교체(JSON-LD image 포함) ② IMDC_LEAFLET 위젯 id 입력 -->\n"
 open(out_imweb, 'w', encoding='utf-8', newline='\n').write(head + s)
-prev = s.replace('src="img/', 'src="img/imd-c/').replace('"image": "img/', '"image": "img/imd-c/')
+prev = s.replace('src="img/imd-c-front', 'src="img/imd-c/imd-c-front').replace('"image": "img/', '"image": "img/imd-c/')
 prev = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>IMD-C 상세 (검토용)</title><style>html,body{margin:0;background:#fff}</style></head><body>\n' + prev + '\n</body></html>\n')
 open(out_prev, 'w', encoding='utf-8', newline='\n').write(prev)

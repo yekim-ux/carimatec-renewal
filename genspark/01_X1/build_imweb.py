@@ -29,6 +29,23 @@ guard += ("/* scale figure: machine outline in x1-new.png = top 1.3% .. bottom 0
           "#x1 .x1-alt .x1-label{color:var(--x1-acc-text,#E04848)}\n")
 s = s.replace('</style>', guard + '</style>', 1)
 
+# 1-b. 실제 크기 비교(종합브로셔 라인 그림, 사람 170cm 기준) — 사양 표 아래
+scale_css = ("/* real-size comparison (brochure line art) */\n"
+             "#x1 .x1-scale{margin-top:72px;padding-top:48px;border-top:1px solid var(--x1-line);text-align:center}\n"
+             "#x1 .x1-scale h3{font-family:var(--x1-kr,inherit);font-size:22px;font-weight:700;margin:0 0 8px;color:var(--x1-fg)}\n"
+             "#x1 .x1-scale p{font-size:15px;color:var(--x1-gray);margin:0 0 28px}\n"
+             "#x1 .x1-scale img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}\n"
+             "@media (max-width:768px){#x1 .x1-scale{margin-top:48px;padding-top:32px}#x1 .x1-scale img{max-width:100%}}\n")
+scale_html = ('      <div class="x1-scale x1-rv">\n'
+              '        <h3>실제 크기 비교</h3>\n'
+              '        <p>사람 키 170cm 기준</p>\n'
+              '        <img src="img/scale/scale-x1-white.png" alt="사람(170cm)과 X1 크기 비교" width="403" height="452" loading="lazy">\n'
+              '      </div>\n')
+s = s.replace('</style>', scale_css + '</style>', 1)
+_m = re.search(r'(</table>\s*</div>\n)(\s*</div>\n\s*</section>\n\s*\n?\s*<!-- 10\. FAQ)', s)
+assert _m, 'spec grid end not found'
+s = s[:_m.end(1)] + scale_html + s[_m.start(2):]
+
 # 2. 리플렛 링크 → #leaflet (아임웹 파일 버튼 링크로 교체)
 s = re.sub(r'href="[^"]*[Ll]eaflet[^"]*\.pdf"(?:\s+download(?:="[^"]*")?)?', 'href="#leaflet"', s)
 s = s.replace('href="#" data-x1-leaflet', 'href="#leaflet" data-x1-leaflet')
@@ -59,6 +76,7 @@ head = ("<!-- X1 장비 상세 (/X1) — 아임웹 코드 위젯용 본문. 젠�
 open(out_imweb, 'w', encoding='utf-8', newline='\n').write(head + s)
 
 prev = s.replace('src="img/', 'src="img/x1/').replace('"image": "img/', '"image": "img/x1/').replace("url(img/", "url(img/x1/").replace("url('img/", "url('img/x1/")
+prev = prev.replace('img/x1/scale/', 'img/scale/')
 prev = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>X1 상세 (검토용)</title><style>html,body{margin:0;background:#000}</style></head><body>\n' + prev + '\n</body></html>\n')
 open(out_prev, 'w', encoding='utf-8', newline='\n').write(prev)
