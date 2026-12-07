@@ -194,6 +194,30 @@
 .cmm-fl-card.is-link .cmm-fl-plus{background:var(--purple)}
 .cmm-fl-card.is-link:hover .cmm-fl-plus{transform:translateX(4px)}
 
+/* 라인업 세 분류(산업용 · 데스크탑 · 바이오) — PC: 왼쪽 분류 이름·설명 / 오른쪽 카드 4열 격자 */
+.cmm-fl-groups{border-bottom:1px solid #E3E5EA}
+.cmm-fl-grp{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0;border-top:1px solid #E3E5EA}
+.cmm-fl-grp-hd{padding-top:4px}
+.cmm-fl-grp-en{display:block;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.cmm-fl-grp-hd h3{display:flex;align-items:baseline;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--black);margin-top:10px}
+.cmm-fl-grp-n{font-family:var(--en);font-size:14px;font-weight:600;letter-spacing:0;color:#8A90A0}
+.cmm-fl-grp-hd p{font-size:15px;line-height:1.6;color:#6B7180;margin-top:10px;text-wrap:pretty}
+.cmm-fl-grp .cmm-fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;overflow:visible;padding-bottom:0}
+.cmm-fl-grp .cmm-fl>li{flex:none}
+.cmm-fl-grp .cmm-fl-card{padding:22px 18px 18px;border-radius:18px}
+.cmm-fl-grp .cmm-fl-card h3{font-size:21px}
+.cmm-fl-grp .cmm-fl-kick{font-size:10px;letter-spacing:.1em}
+.cmm-fl-grp .cmm-fl-line{font-size:13px}
+.cmm-fl-grp .cmm-fl-plus{width:38px;height:38px;right:14px;bottom:14px;font-size:20px}
+/* 후처리: 세 분류 아래 작은 한 줄 */
+.cmm-fl-post{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;padding:28px 0 0}
+.cmm-fl-post-card{position:relative;display:flex;align-items:center;gap:28px;flex-wrap:wrap;min-height:76px;padding:18px 72px 18px 24px;border-radius:18px;background:#EFE6F7;transition:background .25s}
+.cmm-fl-post-card:hover{background:#E7DAF3}
+.cmm-fl-post-card b{font-size:17px;font-weight:700;color:var(--black)}
+.cmm-fl-post-card .cmm-fl-models{margin:0;font-size:13px;line-height:1.5}
+.cmm-fl-post-card .cmm-fl-plus{top:50%;bottom:auto;margin-top:-19px;width:38px;height:38px;font-size:18px;right:16px;background:var(--purple)}
+.cmm-fl-post-card:hover .cmm-fl-plus{transform:translateX(4px)}
+
 /* =====================================================================
    4. NEWS — 짙은 남색
    ===================================================================== */
@@ -272,8 +296,7 @@
 @keyframes cmm-flow{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
 .cmm-logo{position:relative;flex:0 0 200px;height:96px;border:1px solid var(--gray);border-radius:var(--r-in);background:#fff;display:flex;align-items:center;justify-content:center;transition:border-color .25s}
 .cmm-logo:hover{border-color:var(--black)}
-.cmm-logo img{max-width:140px;max-height:48px;object-fit:contain;filter:grayscale(1);opacity:.6;transition:filter .35s,opacity .35s}
-.cmm-logo:hover img{filter:none;opacity:1}
+.cmm-logo img{display:block;width:auto;height:auto;max-width:140px;max-height:48px;object-fit:contain}
 .cmm-logo::after{content:"로고";font-size:13px;color:#A8A6A6;letter-spacing:.04em}
 .cmm-logo.is-loaded::after{display:none}
 .cmm-logos-note{margin-top:20px}
@@ -299,6 +322,8 @@
 @media (max-width:1100px) and (min-width:769px){
   .cmm-mt-list{grid-template-columns:repeat(3,1fr)}
   .cmm-fl>li{flex-basis:calc((100% - 40px) / 2.6)}
+  .cmm-fl-grp,.cmm-fl-post{grid-template-columns:1fr;gap:20px}
+  .cmm-fl-grp-hd p{max-width:520px}
 }
 @media (max-width:768px){
   .cmm{--sec-y:80px;--gutter:20px;--gap:16px;--fs-h2:28px;--fs-body:15px}
@@ -362,6 +387,16 @@
   .cmm-fl{gap:12px;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 18px;scroll-padding-left:var(--gutter)}
   .cmm-fl>li{flex-basis:72%}
   .cmm-fl-card h3{font-size:22px}
+  /* 세 분류: 소제목 아래 가로 스크롤 */
+  .cmm-fl-grp,.cmm-fl-post{grid-template-columns:1fr;gap:18px;padding:32px 0}
+  .cmm-fl-post{padding:24px 0 0;gap:0}
+  .cmm-fl-grp-hd h3{font-size:22px;margin-top:8px}
+  .cmm-fl-grp-hd p{font-size:14px;margin-top:6px}
+  .cmm-fl-grp .cmm-fl{display:flex;overflow-x:auto;gap:12px;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 14px;scroll-padding-left:var(--gutter)}
+  .cmm-fl-grp .cmm-fl>li{flex:0 0 64%}
+  .cmm-fl-grp .cmm-fl-card h3{font-size:21px}
+  .cmm-fl-post-card{gap:6px 16px;padding:16px 64px 16px 20px}
+  .cmm-fl-post-card b{font-size:16px;width:100%}
 
   /* 4 NEWS: 큰 카드 1개 + 작은 카드 세로 목록 */
   .cmm-nw-grid{grid-template-columns:1fr;gap:28px}
@@ -506,7 +541,8 @@
   </section>
 
   <!-- =================================================================
-       4. 장비 라인업 8종 — 가로 스크롤 카드 (회사 종합브로셔 순서) + 후경화기 링크 카드
+       4. 장비 라인업 8종 — 세 분류(산업용 4 · 데스크탑 3 · 바이오 1, 종합브로셔 머리글 기준) + 후처리(후경화기) 한 줄
+       - PC: 분류별 한 줄(왼쪽 분류 이름·설명 / 오른쪽 카드 4열), 모바일: 분류 소제목 아래 가로 스크롤
        - 장비 사진: 회사 드라이브 원본 img/drive-*.png (투명 PNG, contain · 아래 정렬)
          (아임웹 적용 시 파일 관리 주소로 교체)
        - 분류 글자색은 각 카드 style="--pc" 값
@@ -515,73 +551,102 @@
     <div class="cmm-wrap">
       <div class="cmm-head5 cmm-rv">
         <span class="cmm-eb">Full lineup · One ecosystem</span>
-        <h2 class="cmm-h2" id="cmm-fl-title">목적에 맞춰 고르는 여덟 가지 3D 프린터</h2>
+        <h2 class="cmm-h2" id="cmm-fl-title">목적에 맞춰 고르는 3D 프린터</h2>
         <p class="cmm-lead">같은 광중합 플랫폼 위에서 크기·광원·소재에 맞춰 고릅니다.</p>
       </div>
-      <ul class="cmm-fl cmm-rv">
-        <li><a class="cmm-fl-card" href="/X1" style="--pc:#2B6EFF">
-          <span class="cmm-fl-kick">CONTINUOUS AM</span><h3>X1</h3>
-          <p class="cmm-fl-line">대형 · C-CAT 초고속 연속 적층</p>
-          <span class="cmm-fl-size">330 × 300 × 500 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-x1.png" alt="X1" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/DM400" style="--pc:#5E2A84">
-          <span class="cmm-fl-kick">INDUSTRIAL FLAGSHIP</span><h3>DM400</h3>
-          <p class="cmm-fl-line">투명교정 몰드 1회 50개 · 후처리 자동화</p>
-          <span class="cmm-fl-size">420 × 380 × 400 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-dm400.png" alt="DM400" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/DM4K" style="--pc:#5E2A84">
-          <span class="cmm-fl-kick">4K DLP</span><h3>DM4K</h3>
-          <p class="cmm-fl-line">정밀 부품부터 세라믹까지, 중형</p>
-          <span class="cmm-fl-size">250 × 140 × 350 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-dm4k.png" alt="DM4K" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/82" style="--pc:#7A2E9A">
-          <span class="cmm-fl-kick">ELASTIC DLP</span><h3>DM4K Ultra</h3>
-          <p class="cmm-fl-line">특수 이형 기술로 탄성 소재 대형 출력</p>
-          <span class="cmm-fl-size">384 × 216 × 400 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-dm4k-ultra.png" alt="DM4K Ultra" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/IML" style="--pc:#E63946">
-          <span class="cmm-fl-kick">HIGH-RESOLUTION LCD</span><h3>IML-16K</h3>
-          <p class="cmm-fl-line">16K 고해상도 정밀</p>
-          <span class="cmm-fl-size">212 × 119 × 200 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-iml-16k.png" alt="IML-16K" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/100" style="--pc:#E63946">
-          <span class="cmm-fl-kick">LARGE 16K LCD</span><h3>IML-16K Ultra</h3>
-          <p class="cmm-fl-line">16K 고해상도 + 400 mm 높이</p>
-          <span class="cmm-fl-size">302 × 162 × 400 mm</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-iml-16k-ultra.png" alt="IML-16K Ultra" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/IMD-C" style="--pc:#7A4EE8">
-          <span class="cmm-fl-kick">DESKTOP DLP</span><h3>IMD-C</h3>
-          <p class="cmm-fl-line">소재 개발·공정 평가용 데스크탑</p>
-          <span class="cmm-fl-size">124 × 70 × 140 mm 등</span>
-          <figure class="cmm-fl-pic"><img src="img/drive-imd-c.png" alt="IMD-C" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card" href="/bioprinting" style="--pc:#2F7D5B">
-          <span class="cmm-fl-kick">DLP BIOPRINTER</span><h3>ZENESIS</h3>
-          <p class="cmm-fl-line">On-Slide Glass 바이오프린터</p>
-          <span class="cmm-fl-size">75 × 25 × 100 mm</span>
-          <figure class="cmm-fl-pic"><span class="cmm-fl-badge">가장 많이 찾는 장비</span><img src="img/drive-zenesis.png" alt="ZENESIS" loading="lazy"></figure>
-          <span class="cmm-fl-plus" aria-hidden="true">+</span>
-        </a></li>
-        <li><a class="cmm-fl-card is-link" href="/Curing_Machine">
-          <span class="cmm-fl-kick">POST-CURING</span>
-          <h3>후경화기 CL 라인 4종</h3>
-          <p class="cmm-fl-models">CL300Pro · CL300H<br>CL800 · CL1800</p>
+      <div class="cmm-fl-groups">
+        <div class="cmm-fl-grp cmm-rv" aria-labelledby="cmm-fl-g1">
+          <div class="cmm-fl-grp-hd">
+            <span class="cmm-fl-grp-en">Industrial</span>
+            <h3 id="cmm-fl-g1">산업용<span class="cmm-fl-grp-n">4</span></h3>
+            <p>대형·양산·자동화 공정을 위한 하향식 DLP</p>
+          </div>
+          <ul class="cmm-fl">
+            <li><a class="cmm-fl-card" href="/X1" style="--pc:#2B6EFF">
+              <span class="cmm-fl-kick">CONTINUOUS AM</span><h3>X1</h3>
+              <p class="cmm-fl-line">대형 · C-CAT 초고속 연속 적층</p>
+              <span class="cmm-fl-size">330 × 300 × 500 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-x1.png" alt="X1" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+            <li><a class="cmm-fl-card" href="/DM400" style="--pc:#5E2A84">
+              <span class="cmm-fl-kick">INDUSTRIAL FLAGSHIP</span><h3>DM400</h3>
+              <p class="cmm-fl-line">투명교정 몰드 1회 50개 · 후처리 자동화</p>
+              <span class="cmm-fl-size">420 × 380 × 400 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-dm400.png" alt="DM400" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+            <li><a class="cmm-fl-card" href="/DM4K" style="--pc:#5E2A84">
+              <span class="cmm-fl-kick">4K DLP</span><h3>DM4K</h3>
+              <p class="cmm-fl-line">정밀 부품부터 세라믹까지, 중형</p>
+              <span class="cmm-fl-size">250 × 140 × 350 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-dm4k.png" alt="DM4K" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+            <li><a class="cmm-fl-card" href="/82" style="--pc:#7A2E9A">
+              <span class="cmm-fl-kick">ELASTIC DLP</span><h3>DM4K Ultra</h3>
+              <p class="cmm-fl-line">특수 이형 기술로 탄성 소재 대형 출력</p>
+              <span class="cmm-fl-size">384 × 216 × 400 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-dm4k-ultra.png" alt="DM4K Ultra" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="cmm-fl-grp cmm-rv" aria-labelledby="cmm-fl-g2">
+          <div class="cmm-fl-grp-hd">
+            <span class="cmm-fl-grp-en">Desktop</span>
+            <h3 id="cmm-fl-g2">데스크탑<span class="cmm-fl-grp-n">3</span></h3>
+            <p>정밀 부품·소재 연구를 위한 책상 위 장비</p>
+          </div>
+          <ul class="cmm-fl">
+            <li><a class="cmm-fl-card" href="/IML" style="--pc:#E63946">
+              <span class="cmm-fl-kick">HIGH-RESOLUTION LCD</span><h3>IML-16K</h3>
+              <p class="cmm-fl-line">16K 고해상도 정밀</p>
+              <span class="cmm-fl-size">212 × 119 × 200 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-iml-16k.png" alt="IML-16K" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+            <li><a class="cmm-fl-card" href="/100" style="--pc:#E63946">
+              <span class="cmm-fl-kick">LARGE 16K LCD</span><h3>IML-16K Ultra</h3>
+              <p class="cmm-fl-line">16K 고해상도 + 400 mm 높이</p>
+              <span class="cmm-fl-size">302 × 162 × 400 mm</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-iml-16k-ultra.png" alt="IML-16K Ultra" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+            <li><a class="cmm-fl-card" href="/IMD-C" style="--pc:#7A4EE8">
+              <span class="cmm-fl-kick">DESKTOP DLP</span><h3>IMD-C</h3>
+              <p class="cmm-fl-line">소재 개발·공정 평가용 데스크탑</p>
+              <span class="cmm-fl-size">124 × 70 × 140 mm 등</span>
+              <figure class="cmm-fl-pic"><img src="img/drive-imd-c.png" alt="IMD-C" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+          </ul>
+        </div>
+        <div class="cmm-fl-grp cmm-rv" aria-labelledby="cmm-fl-g3">
+          <div class="cmm-fl-grp-hd">
+            <span class="cmm-fl-grp-en">Bio</span>
+            <h3 id="cmm-fl-g3">바이오<span class="cmm-fl-grp-n">1</span></h3>
+            <p>세포·오가노이드를 슬라이드글라스에 직접 출력</p>
+          </div>
+          <ul class="cmm-fl">
+            <li><a class="cmm-fl-card" href="/bioprinting" style="--pc:#2F7D5B">
+              <span class="cmm-fl-kick">DLP BIOPRINTER</span><h3>ZENESIS</h3>
+              <p class="cmm-fl-line">On-Slide Glass 바이오프린터</p>
+              <span class="cmm-fl-size">75 × 25 × 100 mm</span>
+              <figure class="cmm-fl-pic"><span class="cmm-fl-badge">가장 많이 찾는 장비</span><img src="img/drive-zenesis.png" alt="ZENESIS" loading="lazy"></figure>
+              <span class="cmm-fl-plus" aria-hidden="true">+</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cmm-fl-post cmm-rv">
+        <span class="cmm-fl-grp-en">Post-processing · 후처리</span>
+        <a class="cmm-fl-post-card" href="/Curing_Machine">
+          <b>후경화기 CL 라인 4종</b>
+          <p class="cmm-fl-models">CL300Pro · CL300H · CL800 · CL1800</p>
           <span class="cmm-fl-plus" aria-hidden="true">→</span>
-        </a></li>
-      </ul>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -724,11 +789,11 @@
   <!-- =================================================================
        9. Trusted by — 도입 기관 (로고) · v4·v5 그대로 (위치만 뉴스 바로 뒤)
        회사·기관 로고만 두 줄로 천천히 흐름: 윗줄 ← / 아랫줄 →. 마우스를 올리면 멈춤.
-       - 로고는 평소 흑백(회색), 마우스를 올리면 원래 색
+       - 로고는 원래 색 그대로 (흑백 처리 없음)
        - 로고 칸 200 × 96px (모바일 140 × 72px), 1px 테두리, radius 14px
-       - 파일: img/logo-01.png ~ img/logo-16.png (윗줄 01–08, 아랫줄 09–16)
-         배경 투명 PNG 권장. 파일이 없으면 "로고" 자리표시가 보입니다.
-       - alt 의 [기관명 NN] 을 실제 기관명으로 바꿔 주세요.
+       - 로고 최대 140 × 48px (모바일 100 × 36px), object-fit: contain
+       - 파일: img/logos/*.png 47개 (420 × 144 투명 PNG) · 윗줄 24개 / 아랫줄 23개, 업종 섞어 배치
+         파일이 없으면 "로고" 자리표시가 보입니다.
        - 흐름이 끊기지 않도록 JS가 각 줄을 한 번 복제합니다(HTML에는 한 벌만).
        ================================================================= -->
   <section class="cmm-sec" aria-labelledby="cmm-logos-title">
@@ -741,26 +806,57 @@
     <div class="cmm-logos cmm-rv">
       <div class="cmm-logos-row">
         <ul class="cmm-logos-track" data-marquee>
-          <li class="cmm-logo"><img src="img/logo-01.png" alt="[기관명 01]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-02.png" alt="[기관명 02]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-03.png" alt="[기관명 03]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-04.png" alt="[기관명 04]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-05.png" alt="[기관명 05]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-06.png" alt="[기관명 06]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-07.png" alt="[기관명 07]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-08.png" alt="[기관명 08]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Samsung.png" alt="삼성" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KAIST.png" alt="KAIST" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Hyundai_Motor_Group.png" alt="현대자동차그룹" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Osstem_Implant.png" alt="오스템임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/BASF.png" alt="바스프" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Severance_Hospital.png" alt="세브란스병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/FILA.png" alt="휠라" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KIMM.png" alt="한국기계연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Toyota_Red.png" alt="토요타" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Harvard_University.png" alt="하버드대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Kolon_Industries.png" alt="코오롱인더스트리" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/MegaGen.png" alt="메가젠임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/LG_Nex1.png" alt="LIG넥스원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/ETRI.png" alt="한국전자통신연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Adaptive3D.png" alt="어댑티브3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Seoul_National_University.png" alt="서울대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Changshin.png" alt="창신" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Ewha_Mokdong_Hospital.png" alt="이대목동병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Techno_Solutions.png" alt="테크노솔루션즈" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Align_Technology.png" alt="얼라인 테크놀로지" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/MUTOH.png" alt="무토" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KRISS.png" alt="한국표준과학연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Evonik.png" alt="에보닉" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/CR_Mining.png" alt="CR마이닝" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
         </ul>
       </div>
       <div class="cmm-logos-row is-rev">
         <ul class="cmm-logos-track" data-marquee>
-          <li class="cmm-logo"><img src="img/logo-09.png" alt="[기관명 09]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-10.png" alt="[기관명 10]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-11.png" alt="[기관명 11]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-12.png" alt="[기관명 12]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-13.png" alt="[기관명 13]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-14.png" alt="[기관명 14]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-15.png" alt="[기관명 15]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmm-logo"><img src="img/logo-16.png" alt="[기관명 16]" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Hyundai_Mobis.png" alt="현대모비스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Yonsei_University.png" alt="연세대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Henkel_Loctite.png" alt="헨켈 록타이트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Shofu.png" alt="쇼후" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/K2.png" alt="K2" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KIMS.png" alt="한국재료연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Honda_Red.png" alt="혼다" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Soonchunhyang_University_Hospital.png" alt="순천향대학교병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/ParaLab.png" alt="파라랩" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Konkuk_University.png" alt="건국대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Mitsui_Chemicals.png" alt="미쓰이화학" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KEIT.png" alt="한국산업기술기획평가원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Breezm.png" alt="브리즘" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Henry_Schein.png" alt="헨리샤인" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/CSG.png" alt="CSG" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/SeoulTech.png" alt="서울과학기술대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Kia.png" alt="기아" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/KICET.png" alt="한국세라믹기술원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Tethon3D.png" alt="테톤3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/Changwon_National_University.png" alt="국립창원대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/DIC.png" alt="DIC" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/TMS_Teines.png" alt="티에네스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmm-logo"><img src="img/logos/TS.png" alt="TS" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
         </ul>
       </div>
     </div>
@@ -921,7 +1017,7 @@
             "@type": "Product",
             "name": "X1",
             "description": "대형 · C-CAT 초고속 연속 적층 광중합 3D 프린터",
-            "category": "3D 프린터",
+            "category": "산업용",
             "url": "https://carimatec.co.kr/X1",
             "brand": {
               "@type": "Brand",
@@ -944,7 +1040,7 @@
             "@type": "Product",
             "name": "DM400",
             "description": "투명교정 몰드 1회 50개 · 후처리 자동화 산업용 하향식 DLP 3D 프린터",
-            "category": "3D 프린터",
+            "category": "산업용",
             "url": "https://carimatec.co.kr/DM400",
             "brand": {
               "@type": "Brand",
@@ -967,7 +1063,7 @@
             "@type": "Product",
             "name": "DM4K",
             "description": "정밀 부품부터 세라믹까지, 중형 4K DLP 3D 프린터",
-            "category": "3D 프린터",
+            "category": "산업용",
             "url": "https://carimatec.co.kr/DM4K",
             "brand": {
               "@type": "Brand",
@@ -990,7 +1086,7 @@
             "@type": "Product",
             "name": "DM4K Ultra",
             "description": "특수 이형 기술로 탄성 소재를 대형 출력하는 DLP 3D 프린터",
-            "category": "3D 프린터",
+            "category": "산업용",
             "url": "https://carimatec.co.kr/82",
             "brand": {
               "@type": "Brand",
@@ -1013,7 +1109,7 @@
             "@type": "Product",
             "name": "IML-16K",
             "description": "16K 고해상도 정밀 LCD 3D 프린터",
-            "category": "3D 프린터",
+            "category": "데스크탑",
             "url": "https://carimatec.co.kr/IML",
             "brand": {
               "@type": "Brand",
@@ -1036,7 +1132,7 @@
             "@type": "Product",
             "name": "IML-16K Ultra",
             "description": "16K 고해상도 + 400 mm 높이 대형 LCD 3D 프린터",
-            "category": "3D 프린터",
+            "category": "데스크탑",
             "url": "https://carimatec.co.kr/100",
             "brand": {
               "@type": "Brand",
@@ -1059,7 +1155,7 @@
             "@type": "Product",
             "name": "IMD-C",
             "description": "소재 개발·공정 평가용 데스크탑 DLP 3D 프린터",
-            "category": "3D 프린터",
+            "category": "데스크탑",
             "url": "https://carimatec.co.kr/IMD-C",
             "brand": {
               "@type": "Brand",
@@ -1082,7 +1178,7 @@
             "@type": "Product",
             "name": "ZENESIS",
             "description": "On-Slide Glass 방식 DLP 바이오프린터 — 광가교 슬라이드글라스에 직접 출력",
-            "category": "3D 프린터",
+            "category": "바이오",
             "url": "https://carimatec.co.kr/bioprinting",
             "brand": {
               "@type": "Brand",
